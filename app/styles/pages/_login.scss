@@ -1,0 +1,181 @@
+@import '../abstracts/_variables';
+@import '../abstracts/_mixins';
+
+.login-section {
+  font-family: 'Mulish', sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+
+  .hero-image-section {
+    flex: 1;
+    min-width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f6fa;
+    padding: 40px;
+    position: relative;
+
+    .logo {
+      position: absolute;
+      top: 40px;
+      left: 40px;
+      width: 150px;
+      height: auto;
+    }
+
+    .hero {
+      max-width: 90%;
+      height: auto;
+      margin-top: 60px;
+    }
+  }
+
+ .login-form-section {
+  flex: 1;
+   font-family: 'Mulish', sans-serif;
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 80px;
+
+   .form-header {
+     text-align: left;
+     margin-bottom: 30px;
+
+     h1 {
+       color: #213f7d;
+       font-size: 28px;
+       font-weight: 700;
+     }
+
+     p {
+       font-size: 16px;
+       color: #545f7d;
+       margin-top: 10px;
+     }
+   }
+
+   .form-control {
+     position: relative;
+     margin-bottom: 20px;
+
+     input {
+       width: 100%;
+       height: 45px;
+       padding: 10px 50px 10px 14px;
+       border: 1px solid #d0d5dd;
+       border-radius: 8px;
+       font-size: 14px;
+       font-family: 'Mulish', sans-serif;
+       color: #213f7d;
+       background-color: #fff;
+       outline: none;
+
+       &::placeholder {
+         color: #a0aec0;
+       }
+
+       &:focus {
+         border-color: #2ec4b6;
+       }
+     }
+
+     &.password-control {
+       .toggle-password {
+         position: absolute;
+         top: 50%;
+         right: 14px;
+         transform: translateY(-50%);
+         background: transparent;
+         border: none;
+         color: #2ec4b6;
+         font-size: 12px;
+         font-weight: 700;
+         cursor: pointer;
+         text-transform: uppercase;
+
+         &:focus {
+           outline: none;
+         }
+       }
+     }
+   }
+
+   .forgot-password {
+     font-size: 12px;
+     font-weight: 600;
+     color: #2ec4b6;
+     text-transform: uppercase;
+     margin-bottom: 30px;
+     cursor: pointer;
+     text-align: left;
+   }
+
+   .login-button {
+     width: 100%;
+     height: 45px;
+     background-color: #2ec4b6;
+     color: white;
+     font-weight: 700;
+     border: none;
+     border-radius: 8px;
+     text-transform: uppercase;
+     font-size: 14px;
+     cursor: pointer;
+
+     &:hover {
+       opacity: 0.9;
+     }
+   }
+ }
+}
+
+// Responsive styles
+@include media-md {
+  .login-section {
+    flex-direction: column;
+    height: auto;
+
+    .hero-image-section {
+      display: none;
+    }
+
+    .login-form-section {
+      width: 100%;
+      padding: 40px 20px;
+
+      .form-header {
+        text-align: center;
+
+        .logo-section {
+          display: block;
+          margin-bottom: 20px;
+        }
+
+        h1 {
+          font-size: 24px;
+        }
+
+        p {
+          font-size: 14px;
+        }
+      }
+
+      .form-control input {
+        height: 40px;
+        font-size: 13px;
+      }
+
+      .form-control.password-control {
+        .toggle-password {
+          top: 10px;
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+// Abstracts
+@import 'abstracts/_variables';
+@import 'abstracts/_mixins';
+
+// Base
+@import 'base/_reset';
+
+// Components
+@import 'components/_navbar';
+@import 'components/_sidebar';
+@import 'components/_dashboardcard';
+@import 'components/_table';
+@import 'components/_pagination';
+@import 'components/_dropdownmodal';
+@import 'components/_filtermodal';
+
+// Pages
+@import 'pages/_login';
+@import 'pages/_dashboard';
+@import 'pages/_userdetails';
