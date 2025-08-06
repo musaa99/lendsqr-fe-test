@@ -6,7 +6,13 @@ import DropdownMenu from './DropdownMenu';
 import { ellipsis } from './utils';
 
 interface TableItemProps {
-  [key: string]: any;
+  id: string;
+  orgName: string;
+  userName: string;
+  email: string;
+  phoneNumber: string;
+  createdAt: string;
+  status: 'active' | 'inactive' | 'pending' | 'blacklisted';
 }
 
 export default function TableItem({
@@ -16,6 +22,7 @@ export default function TableItem({
   email,
   phoneNumber,
   createdAt,
+  status,
 }: TableItemProps) {
   const [activeId, setActiveId] = useState<string>('');
 
@@ -43,31 +50,24 @@ export default function TableItem({
   const slicedEmail = shortenStr(email, 7);
 
   return (
-    <>
-      <tr id={id} className='tr-body'>
-        <td>{slicedOrganization}</td>
-        <td>{slicedUserName}</td>
-        <td>{slicedEmail}</td>
-        <td>{slicedPhoneNumber}</td>
-        <td>{formattedDate}</td>
-        <td>
-          <div>
-            <p className='status'>Inactive</p>
-
-            <div
-              onClick={() => setActiveId(prevId => (prevId === id ? '' : id))}
-              className='icon'
-            >
-              <Image
-                src={ellipsis}
-                alt='ellipsis icon'
-                quality={100}
-              />
-            </div>
-            <DropdownMenu id={id} toggleDropdown={{ activeId, setActiveId }} />
+    <tr id={id} className="tr-body">
+      <td>{slicedOrganization}</td>
+      <td>{slicedUserName}</td>
+      <td>{slicedEmail}</td>
+      <td>{slicedPhoneNumber}</td>
+      <td>{formattedDate}</td>
+      <td>
+        <div>
+          <p className={`status status-${status.toLowerCase()}`}>{status}</p>
+          <div
+            onClick={() => setActiveId((prevId) => (prevId === id ? '' : id))}
+            className="icon"
+          >
+            <Image src={ellipsis} alt="ellipsis icon" quality={100} />
           </div>
-        </td>
-      </tr>
-    </>
+          <DropdownMenu id={id} toggleDropdown={{ activeId, setActiveId }} />
+        </div>
+      </td>
+    </tr>
   );
 }

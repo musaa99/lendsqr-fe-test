@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { fullStar, emptyStar } from './utils';
+import avatar1 from '@/app/assets/avatar1.png';
 
 interface DetailHeaderProps {
   [key: string]: any;
@@ -11,7 +12,7 @@ export default function DetailHeader({ user }: { user: DetailHeaderProps }) {
       <div className='header-details'>
         <div className='avatar'>
           <Image
-            src={user.profile?.avatar}
+            src={avatar1}
             alt='user avatar'
             className='image'
             width={100}

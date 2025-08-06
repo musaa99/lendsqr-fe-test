@@ -8,31 +8,24 @@
   flex-wrap: wrap;
 
   .hero-image-section {
-    flex: 1;
-    min-width: 50%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: #f5f6fa;
-    padding: 40px;
-    position: relative;
-
-    .logo {
-      position: absolute;
-      top: 40px;
-      left: 40px;
-      width: 150px;
-      height: auto;
+      flex: 1;
+      min-width: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start; 
+      background-color: #f5f6fa;
+      padding: 5rem;
+      gap: 8rem;
+  
+      .logo {
+        height: auto;
+      }
+  
+      .hero {
+        height: auto;
+        margin-top: 60px;
+      }
     }
-
-    .hero {
-      max-width: 90%;
-      height: auto;
-      margin-top: 60px;
-    }
-  }
-
  .login-form-section {
   flex: 1;
    font-family: 'Mulish', sans-serif;
@@ -48,8 +41,9 @@
 
      h1 {
        color: #213f7d;
-       font-size: 28px;
+       font-size: 40px;
        font-weight: 700;
+       font-family: sans-serif;
      }
 
      p {

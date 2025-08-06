@@ -22,14 +22,28 @@ export default function UserDetails({ id, userDetail }: UserDetailsProps) {
 
   const fetchUserDetails = (): void => {
     const usersFromLocalStorage = localStorage.getItem('users');
-    if (usersFromLocalStorage) {
-      const users: User[] = JSON.parse(usersFromLocalStorage);
 
-      const user = users?.find((user: User) => user.id === id);
-      if (user) {
-        setUser(user);
-      } else {
-        users.push(userDetail);
+    if (usersFromLocalStorage) {
+      let users: User[] = [];
+
+      try {
+        const parsedUsers = JSON.parse(usersFromLocalStorage);
+        users = Array.isArray(parsedUsers)
+          ? parsedUsers.filter((u) => u && typeof u.id === 'string')
+          : [];
+
+        const foundUser = users.find((user: User) => user.id === id);
+
+        if (foundUser) {
+          setUser(foundUser);
+        } else {
+          users.push(userDetail);
+          localStorage.setItem('users', JSON.stringify(users));
+          setUser(userDetail);
+        }
+      } catch (error) {
+        console.error('Failed to parse users from localStorage:', error);
+        const users = [userDetail];
         localStorage.setItem('users', JSON.stringify(users));
         setUser(userDetail);
       }
@@ -47,58 +61,57 @@ export default function UserDetails({ id, userDetail }: UserDetailsProps) {
   const personal = [
     {
       title: 'Full Name',
-      value: `${user?.profile.firstName} ${user?.profile?.lastName}`,
+      value: `${user?.profile?.firstName ?? 'N/A'} ${user?.profile?.lastName ?? ''}`,
     },
-    { title: 'Phone Number', value: user?.profile.phoneNumber },
-    { title: 'Email Address', value: user?.email },
-    { title: 'BVN', value: user?.profile.bvn },
-    { title: 'Gender', value: user?.profile.gender },
+    { title: 'Phone Number', value: user?.profile?.phoneNumber ?? 'N/A' },
+    { title: 'Email Address', value: user?.email ?? 'N/A' },
+    { title: 'BVN', value: user?.profile?.bvn ?? 'N/A' },
+    { title: 'Gender', value: user?.profile?.gender ?? 'N/A' },
     { title: 'Marital Status', value: 'None' },
     { title: 'Children', value: 'None' },
     { title: 'Type of Residence', value: 'None' },
   ];
+
   const education = [
-    { title: 'Level of Education', value: user?.education.level },
-    { title: 'Employment Status', value: user?.education.employmentStatus },
-    { title: 'Sector of Residence', value: user?.education.sector },
-    { title: 'Duration of Employment', value: user?.education.duration },
-    { title: 'Office Email', value: user?.education.officeEmail },
+    { title: 'Level of Education', value: user?.education?.level ?? 'N/A' },
+    { title: 'Employment Status', value: user?.education?.employmentStatus ?? 'N/A' },
+    { title: 'Sector of Residence', value: user?.education?.sector ?? 'N/A' },
+    { title: 'Duration of Employment', value: user?.education?.duration ?? 'N/A' },
+    { title: 'Office Email', value: user?.education?.officeEmail ?? 'N/A' },
     {
       title: 'Monthly Income',
-      value: `₦${user?.education.monthlyIncome[0]} - ₦${user?.education.monthlyIncome[1]}`,
+      value:
+        user?.education?.monthlyIncome && user.education.monthlyIncome.length === 2
+          ? `₦${user.education.monthlyIncome[0]} - ₦${user.education.monthlyIncome[1]}`
+          : 'N/A',
     },
-    { title: 'Loan Repayment', value: `₦${user?.education.loanRepayment}` },
+    {
+      title: 'Loan Repayment',
+      value: user?.education?.loanRepayment ? `₦${user.education.loanRepayment}` : 'N/A',
+    },
   ];
+
   const socials = [
-    { title: 'Twitter', value: user?.socials.twitter },
-    { title: 'Facebook', value: user?.socials.facebook },
-    { title: 'Instagram', value: user?.socials.instagram },
+    { title: 'Twitter', value: user?.socials?.twitter ?? 'N/A' },
+    { title: 'Facebook', value: user?.socials?.facebook ?? 'N/A' },
+    { title: 'Instagram', value: user?.socials?.instagram ?? 'N/A' },
   ];
+
   const guarantor = [
     {
       title: 'Full Name',
-      value: `${user?.guarantor.firstName} ${user?.guarantor.lastName}`,
+      value: `${user?.guarantor?.firstName ?? 'N/A'} ${user?.guarantor?.lastName ?? ''}`,
     },
-    { title: 'Phone Number', value: user?.guarantor.phoneNumber },
+    { title: 'Phone Number', value: user?.guarantor?.phoneNumber ?? 'N/A' },
     { title: 'Email', value: 'None' },
     { title: 'Relationship', value: 'None' },
   ];
 
   return (
     <>
-      <Link
-        href='/dashboard/users'
-        style={{
-          textDecoration: 'none',
-        }}
-      >
+      <Link href='/dashboard/users' style={{ textDecoration: 'none' }}>
         <div className='go-back'>
-          <Image
-            src={backArrow}
-            alt='back icon'
-            className='icon'
-            quality={100}
-          />
+          <Image src={backArrow} alt='back icon' className='icon' quality={100} />
           <p>Back to Users</p>
         </div>
       </Link>
